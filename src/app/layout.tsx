@@ -1,31 +1,46 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   title: "Tran Nhat Truong — Frontend Developer",
   description:
-    "Frontend Developer with 1+ years building performant interfaces for Forex/Crypto trading and Fintech platforms. React · TypeScript · Next.js",
-  keywords: ["frontend developer", "react", "typescript", "nextjs", "ho chi minh", "vietnam"],
+    "Frontend developer experienced with React, TypeScript, and Next.js. Previously built trading and fintech interfaces at NAVITECH AI and FPT Software in Ho Chi Minh City.",
+  keywords: [
+    "Tran Nhat Truong",
+    "Frontend Developer",
+    "React",
+    "TypeScript",
+    "Next.js",
+    "Ho Chi Minh City",
+  ],
   authors: [{ name: "Tran Nhat Truong", url: "mailto:tnt040519@gmail.com" }],
+  creator: "Tran Nhat Truong",
   openGraph: {
     title: "Tran Nhat Truong — Frontend Developer",
-    description: "Building performant interfaces for trading and fintech platforms.",
+    description:
+      "Frontend developer experienced with React, TypeScript, and Next.js. Trading and fintech interface work at NAVITECH AI and FPT Software.",
     type: "website",
+    locale: "en_US",
+    siteName: "Tran Nhat Truong",
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>{children}</body>
+    <html lang="en" className={inter.variable}>
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }
